@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bütçe">
+<meta name="theme-color" content="#4F5D95">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Monatsbudget</title>
+<style>
+:root{--head:#4F5D95;--green:#1BAF7A;--greenbg:#E3F6EE;--red:#EB6834;--redbg:#FDEBE3;--blue:#2A78D6;--ink:#1F2937;--muted:#6B7280;--line:#E5E7EB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#F6F7FB;color:var(--ink);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{background:var(--head);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0}
+#lang{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:16px;padding:7px 14px;font-size:14px}
+main{padding:14px;max-width:480px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(31,41,55,.08)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:0;border-radius:12px;padding:13px;font-size:17px;font-weight:600}
+#tA{background:var(--redbg);color:#B43E10}#tE{background:var(--greenbg);color:#0F7A54}
+#tA.on{background:var(--red);color:#fff}#tE.on{background:var(--green);color:#fff}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input,select{width:100%;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#FAFBFD;color:var(--ink);font-family:inherit;min-height:46px}
+input[type=date]{-webkit-appearance:none;appearance:none}
+#amount{font-size:30px;font-weight:700;text-align:center}
+.big{width:100%;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:600;color:#fff;margin-top:14px}
+#save{background:var(--blue)}#send{background:var(--head);margin-top:0}
+.big:disabled{opacity:.4}
+.row{display:flex;align-items:center;gap:10px;border-radius:12px;padding:9px 12px;margin-bottom:6px}
+.row.A{background:var(--redbg)}.row.E{background:var(--greenbg)}
+.row .t{flex:1;min-width:0}.row small{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row b{white-space:nowrap}
+.row button{border:0;background:none;font-size:20px;color:var(--muted);padding:4px 6px}
+h2{font-size:15px;margin:0 0 10px}
+summary{color:var(--muted);font-size:14px}
+.link{border:0;background:none;color:var(--blue);font-size:15px;padding:10px 0}
+#msg{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:12px;padding:13px;text-align:center;display:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><button id="lang" type="button"></button></header>
+<main>
+  <form class="card" id="form" autocomplete="off">
+    <div class="seg"><button type="button" id="tA"></button><button type="button" id="tE"></button></div>
+    <label for="amount" id="lAmount"></label>
+    <input id="amount" inputmode="decimal" placeholder="0,00">
+    <label for="cat" id="lCat"></label>
+    <select id="cat"></select>
+    <input id="newCat" maxlength="40" hidden style="margin-top:8px">
+    <label for="note" id="lNote"></label>
+    <input id="note" maxlength="100">
+    <label for="date" id="lDate"></label>
+    <input id="date" type="date">
+    <button class="big" id="save" type="submit"></button>
+  </form>
+  <section class="card">
+    <h2 id="hPending"></h2>
+    <div id="pending"></div>
+    <button class="big" id="send" type="button"></button>
+    <details id="sentBox" style="margin-top:12px">
+      <summary id="hSent"></summary>
+      <button class="link" id="resend" type="button"></button>
+      <div id="sent"></div>
+    </details>
+  </section>
+</main>
+<div id="msg" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
