@@ -20,12 +20,12 @@ var TXT = {
        note:'Beschreibung (optional)', date:'Datum', save:'Speichern', pending:'Noch nicht gesendet', empty:'Keine Einträge.',
        send:'Senden', sent:'Bereits gesendet', resend:'Alle noch einmal senden', newCat:'+ Eigene Kategorie', newName:'Name der Kategorie',
        bad:'Bitte einen Betrag größer als 0 eingeben.', nocat:'Bitte den Namen der Kategorie eingeben.', saved:'Gespeichert ✓',
-       shared:'Gesendet. Die Datei am PC in Downloads speichern.', del:'Eintrag löschen?', down:'Datei heruntergeladen.'},
+       shared:'Gesendet. Die Datei am PC in Downloads speichern.', del:'Eintrag löschen?', down:'Datei heruntergeladen.', fail:'Das Teilen-Menü konnte nicht geöffnet werden.'},
   tr: {title:'Aylık Bütçe', other:'Deutsch', A:'Gider', E:'Gelir', amount:'Tutar (€)', cat:'Kategori',
        note:'Açıklama (isteğe bağlı)', date:'Tarih', save:'Kaydet', pending:'Henüz gönderilmeyenler', empty:'Kayıt yok.',
        send:'Gönder', sent:'Gönderilenler', resend:'Hepsini tekrar gönder', newCat:'+ Kendi kategorim', newName:'Kategori adı',
        bad:'0’dan büyük bir tutar girin.', nocat:'Kategori adını yazın.', saved:'Kaydedildi ✓',
-       shared:'Gönderildi. Bilgisayarda İndirilenler klasörüne indirin.', del:'Kayıt silinsin mi?', down:'Dosya indirildi.'}
+       shared:'Gönderildi. Bilgisayarda İndirilenler klasörüne indirin.', del:'Kayıt silinsin mi?', down:'Dosya indirildi.', fail:'Paylaşım menüsü açılamadı.'}
 };
 
 var KEY = 'monatsbudget.v1';
@@ -198,7 +198,9 @@ function deliver(list, done) {
   var stamp = new Date().toISOString().replace(/[-:.TZ]/g, '');
   var file = new File([fileText(list)], 'butce_' + stamp + '.txt', {type: 'text/plain'});
   if (navigator.canShare && navigator.canShare({files: [file]})) {
-    navigator.share({files: [file]}).then(function () { done(); toast(T('shared')); }, function () {});
+    navigator.share({files: [file]}).then(function () { done(); toast(T('shared')); }, function (err) {
+      if (err && err.name !== 'AbortError') alert(T('fail') + ' (' + err.name + ')');
+    });
     return;
   }
   var a = document.createElement('a');
